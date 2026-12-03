@@ -699,9 +699,10 @@ Commands return failure codes to Picocli; only the entry point exits the process
 owners to close on both success and failure. `convert` rejects invalid configs as usage errors;
 Office retains the stable reference's library-default fallback for unknown configs.
 
-Encoding matches the reference: file I/O uses `--in-enc`/`--out-enc`; redirected stdin uses
-`--in-enc`; interactive stdin uses `--con-enc`. Stdout uses `--con-enc` even when redirected (`--out-enc` applies to
-output files). Office package XML is processed as UTF-8; PDF output is UTF-8.
+Convert auto-detects file encodings and defaults to UTF-8 for redirected stdin. Interactive input
+defaults to `--con-enc`. Use `--in-enc` to specify an input encoding and `-q` to suppress detection
+and completion messages. Stdout uses `--con-enc`, and output files use `--out-enc`. Office package XML is processed as
+UTF-8; PDF output is UTF-8.
 
 The updated Norm/extended Norm/DeTofu paths have been tested on Windows x86_64 only.
 Updated macOS/Linux JNI bridges must be supplied before those platforms can use these new paths.
@@ -767,7 +768,8 @@ Convert plain text using OpenccJNI
                                conversion.
   -h, --help                 Show this help message and exit.
   -i, --input=<file>         Input file
-      --in-enc=<encoding>    Input encoding
+      --in-enc=<encoding>    Input encoding (auto for files, UTF-8 for redirected stdin)
+  -q, --quiet                Suppress detection and completion messages
   -n, --norm-compat          Normalize CJK Compatibility Ideographs before
                                conversion.
   -o, --output=<file>        Output file
@@ -923,7 +925,7 @@ OpenccJNI
 
 ### CLI flags (recommended)
 
-- `--in-enc <name>`   : Charset for reading input files (default: UTF-8)
+- `--in-enc <name>`   : Input charset (auto for files, UTF-8 for redirected stdin)
 - `--out-enc <name>`  : Charset for writing output files (default: UTF-8)
 - `--con-enc <name>`  : Charset for *console* stdin/stdout on Windows (default: UTF-8)
 
